@@ -7,10 +7,10 @@ import { verifyEmailTransport } from './services/email.service';
 export async function startServer(mongoUri = env.MONGODB_URI) {
   await connectDatabase(mongoUri);
   if (env.AUTO_SEED) {
-    const { UserModel } = await import('./models');
+    const { UserModel } = await import('./models/index.js');
     if ((await UserModel.estimatedDocumentCount()) === 0) {
       logger.info('AUTO_SEED: empty database, seeding demo data...');
-      const { seedDatabase } = await import('./scripts/seed');
+      const { seedDatabase } = await import('./scripts/seed.js');
       await seedDatabase();
     }
   }

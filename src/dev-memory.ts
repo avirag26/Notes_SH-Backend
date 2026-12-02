@@ -21,13 +21,13 @@ async function main() {
   const uri = replSet.getUri('college-notes');
   logger.info(`Embedded MongoDB replica set running (data dir: .mongo-data)`);
 
-  const { startServer } = await import('./server');
+  const { startServer } = await import('./server.js');
   await startServer(uri);
 
-  const { UserModel } = await import('./models');
+  const { UserModel } = await import('./models/index.js');
   if ((await UserModel.estimatedDocumentCount()) === 0) {
     logger.info('Empty database detected, seeding demo data...');
-    const { seedDatabase } = await import('./scripts/seed');
+    const { seedDatabase } = await import('./scripts/seed.js');
     await seedDatabase();
   }
 

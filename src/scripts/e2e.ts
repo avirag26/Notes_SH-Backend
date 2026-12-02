@@ -69,13 +69,13 @@ class Client {
 async function main() {
   console.log('Starting ephemeral MongoDB replica set...');
   const replSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
-  const { connectDatabase, disconnectDatabase, supportsTransactions } = await import('../config/database');
+  const { connectDatabase, disconnectDatabase, supportsTransactions } = await import('../config/database.js');
   await connectDatabase(replSet.getUri('cn-e2e'));
-  const { seedDatabase } = await import('./seed');
+  const { seedDatabase } = await import('./seed.js');
   await seedDatabase({ log: false });
-  const { createApp } = await import('../app');
-  const { buildPdf } = await import('../utils/simplePdf');
-  const { TransactionModel, UserModel, NoteModel } = await import('../models');
+  const { createApp } = await import('../app.js');
+  const { buildPdf } = await import('../utils/simplePdf.js');
+  const { TransactionModel, UserModel, NoteModel } = await import('../models/index.js');
 
   const server = createApp().listen(0);
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
@@ -352,7 +352,7 @@ async function main() {
     r = await anon.get('/notes?sort=rating&limit=50');
     const scores = r.json.data.notes.map((n: any) => n.ratingScore);
     check('sort by top rated follows the weighted score', scores.every((v: number, i: number) => i === 0 || scores[i - 1] >= v), scores);
-    const { ratingAggregates } = await import('../utils/rating');
+    const { ratingAggregates } = await import('../utils/rating.js');
     check('one 5★ review ranks below five reviews averaging 4.4', ratingAggregates(5, 1).ratingScore < ratingAggregates(22, 5).ratingScore);
     r = await ananya.get('/dashboard/activity');
     check('creator activity shows received reviews', r.json.data.activity.some((a: any) => a.type === 'review_received'));
