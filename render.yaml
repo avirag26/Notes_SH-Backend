@@ -1,0 +1,61 @@
+# Render Blueprint for this API. The frontend (Notes_SH-Frontend) deploys separately on Vercel.
+# Render dashboard > New > Blueprint > pick this repo. Values marked `sync: false` are asked for
+# when you create the Blueprint; nothing secret is stored in this file.
+services:
+  - type: web
+    name: notes-chocolates-api
+    runtime: node
+    plan: free
+    # Dev dependencies (TypeScript) are needed to compile; skip mongodb-memory-server's binary download.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+
+      # MongoDB Atlas connection string (mongodb+srv://...). Also stores uploaded files (GridFS).
+      - key: MONGODB_URI
+        sync: false
+
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+
+      # Your Vercel URL(s), comma-separated. A wildcard label is allowed for preview deploys,
+      # e.g. https://notes-chocolates.vercel.app,https://notes-chocolates-*.vercel.app
+      - key: FRONTEND_URL
+        sync: false
+
+      # Browser -> Vercel (/api rewrite) -> Render proxy -> app: two proxies in front of the app.
+      - key: TRUST_PROXY
+        value: "2"
+      # Cookies are set on the Vercel domain through the rewrite (first-party), over HTTPS.
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+
+      # Email (required in production). Gmail: smtp.gmail.com, 587, an App Password.
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+
+      # Seeds demo users/notes on the first boot when the database is empty. Set to "false" for real use.
+      - key: AUTO_SEED
+        value: "true"
