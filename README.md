@@ -175,7 +175,7 @@ The server validates its environment at startup and refuses to start with missin
 
 | Variable | Description |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Backend origin without `/api`, e.g. `http://localhost:5000` |
+| `NEXT_API_URL` | Backend origin without `/api`, e.g. `http://localhost:5000` |
 
 ## MongoDB setup
 
@@ -446,10 +446,10 @@ The two apps deploy from their own GitHub repos: **Notes_SH-Backend** to Render,
 ### 4. Vercel (frontend)
 
 1. Vercel → **Add New → Project** → import **Notes_SH-Frontend**. Leave Root Directory as the repo root; Next.js is detected automatically.
-2. Add the environment variable **`NEXT_PUBLIC_API_URL`** = `https://<your-service>.onrender.com` (no trailing slash, no `/api`).
+2. Add the environment variable **`NEXT_API_URL`** = `https://<your-service>.onrender.com` (no trailing slash, no `/api`).
 3. Deploy and note your URL, e.g. `https://notes-chocolates.vercel.app`.
 
-> `NEXT_PUBLIC_API_URL` is read at **build time** (it configures the `/api` rewrite). If you change it, redeploy the frontend.
+> `NEXT_API_URL` is read at **build time** (it configures the `/api` rewrite). If you change it, redeploy the frontend.
 
 ### 5. Connect them
 
@@ -476,7 +476,7 @@ Then open the Vercel URL, sign in with `aarav.sharma@example.com` / `Password@12
 
   | Where | Variable | Value |
   | --- | --- | --- |
-  | Vercel | `NEXT_PUBLIC_API_URL` | `https://<service>.onrender.com` |
+  | Vercel | `NEXT_API_URL` | `https://<service>.onrender.com` |
   | Render | `MONGODB_URI` | Atlas connection string |
   | Render | `FRONTEND_URL` | Vercel URL(s), comma-separated, wildcard allowed |
   | Render | `SMTP_USER` / `SMTP_PASSWORD` / `EMAIL_FROM` | Gmail address / App Password / sender |
